@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UPBOCW Identity Card</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="id-card">
+        <!-- Header Section -->
+
+
+
+
+
+        <div class="header">
+            <img src="https://upbocw.in/images/new_theme_images/bocw-logo-transparent.png" alt="Logo" class="logo">
+            <div class="header-text">
+                <h1>उत्तर प्रदेश भवन एवं अन्य सन्निर्माण कर्मकार कल्याण बोर्ड</h1>
+                <h2>(उत्तर प्रदेश)</h2>
+                <h3>पहचान पत्र</h3>
+            </div>
+        </div>
+
+
+
+        <!-- Main Content Section -->
+        <div class="content">
+            <div class="details">
+                <div>
+                    <p><strong>श्रमिक का नाम
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</strong><input
+                            type="text" id="sharmik_name" class="inp" placeholder="Enter here..."></p>
+                </div>
+                <div>
+                    <p><strong>पंजीकरण तिथि
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</strong>
+                        <input type="text" id="date" class="inp" placeholder="Enter here..."></p>
+                </div>
+                <div>
+                    <p><strong>मोबाइल न०
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            :</strong><input type="text" id="mob" class="inp" placeholder="Enter here..."></p>
+                </div>
+                <div>
+                    <p><strong>लिंग
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</strong><input
+                            type="text" id="gendar" class="inp" placeholder="Enter here..."></p>
+                </div>
+                <div>
+                    <p><strong>पिता/पति का नाम &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :</strong>
+                        <input type="text" id="husband-name" class="inp" placeholder="Enter here..."></p>
+                </div>
+                <div>
+                    <p><strong>जन्म तिथि/आयु
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</strong><input
+                            type="text" id="dob" class="inp" placeholder="Enter here..."></p>
+                </div>
+                <div>
+                    <p><strong>पत्र व्यवहार का पता &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</strong> <textarea
+                            id="add" class="inp" placeholder="Enter here..." cols="28" rows="5"></textarea></p>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <p><strong>पंजीकरण संख्या :</strong> <input type="text" id="reg" class="inp"
+                        placeholder="Enter here..."></p>
+                <div class="photo-box">
+                    <div class="photo-container header side">
+                        <div class="photo-box">
+                            <!-- Default placeholder image -->
+                            <img id="worker-photo" src="https://placeholder.com" alt="Worker Photo">
+                        </div>
+                       
+                        <input type="file" id="image-input" accept="image/*" class="upload-btn">
+
+                    </div>
+                </div>
+                <div class="work-type">
+                    <p><strong>कार्य का प्रकार :</strong></p>
+                    <p>बाँध, पुल, सड़क का निर्माण या भवन निर्माण के अधीन कोई संक्रिया</p>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Footer Section -->
+        <div class="footer">
+            <p><strong>- : सूचना : -</strong></p>
+            <ol>
+                <li>यह पहचान पत्र मात्र इस बात का प्रमाण पत्र है की पहचान पत्र धारक बोर्ड में लाभार्थी श्रमिक के रूप में
+                    पंजीकृत है।</li>
+                <li>निर्माण श्रमिक को प्रत्येक वर्ष रुपया 50/- का अंशदान जमा कर विभिन्न योजनाओं में लाभ प्राप्त करने
+                    हेतु अपने पंजीकरण की निरंतरता रखनी होगी।</li>
+                <li>कृपया अधिक जानकारी के लिए स्थानीय जिला श्रम कार्यालय में संपर्क करें।</li>
+            </ol>
+            <p class="note">यह कंप्यूटर जनित प्रतिलिपि है जिस पर हस्ताक्षर की आवश्यकता नहीं है।</p>
+            <div class="bottom-bar">
+                <span>वेबसाइट: www.upbocw.in</span>
+                <span>हेल्पलाइन नं. 1800-180-5412</span>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="window.print()">Print Card</button>
+    <script>
+        const imageInput = document.getElementById('image-input');
+        const workerPhoto = document.getElementById('worker-photo');
+        const hide=document.querySelector('.upload-btn');
+
+        imageInput.addEventListener('change', function () {
+            const file = this.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.addEventListener('load', function () {
+                    // Update the src of the image to the selected file
+                    workerPhoto.setAttribute('src', this.result);
+                    hide.style.display="none";
+                });
+
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+
+</html>
